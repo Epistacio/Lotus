@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lotus-visuais.netlify.app/sitemap.xml
