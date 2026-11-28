@@ -1,0 +1,509 @@
+/* Lotus v2 no site.
+   Camada carregada só pela home e por /impressos (body.v2), depois de base.css e do estilo da página.
+   A página do kit escolar não carrega este arquivo: ela segue o visual da campanha.
+
+   De onde vêm os valores: System Design/Lotus System Design.md
+   (seção "1 · PALETAS"). Ao mudar o sistema lá, mude aqui.
+
+   Regras da v2 que este arquivo aplica (System Design/Lotus System Design.md):
+   - a paleta vem do assunto da seção: Nuvem = marca e convite; Papel = produto e preço; Tinta = caso e prova;
+   - Clash Display só em título com 64 px ou mais; todo o resto é Poppins;
+   - ciano é destaque: como texto só sobre Tinta; no claro, só preenchimento ou rótulo em --accent-texto;
+   - sombra sempre arroxeada; raio 20 / 32 / 48; um objeto de vidro por seção, nunca por cima de texto. */
+
+@font-face{font-family:"Clash Display";src:url("fonts/ClashDisplay-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Clash Display";src:url("fonts/ClashDisplay-600.woff2") format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  /* cores de marca (as mesmas do manual) e as que entraram na v2 */
+  --roxo-lotus:#7a3fe0;--violeta:#a65bf2;--lilas:#c6b2f7;--rosa:#e8aaf6;--azul:#a0c0ff;--tinta:#2b1658;--papel:#fbf8ff;
+  --noite:#130826;--ciano:#3fe0f5;--ciano-profundo:#067486;--ciano-brasa:#0b5a6b;--tinta-brilho:#2a1550;
+  --nuvem-rosa:#f3b4e6;--nuvem-azul:#a7c4ff;--nuvem-orquidea:#e8b6f0;--nuvem-ceu:#9fc0ff;
+  --nuvem-fill:linear-gradient(104deg,var(--rosa) 0%,var(--lilas) 42%,var(--azul) 100%);
+  --font-display:"Clash Display","Archivo",system-ui,sans-serif;
+  --font-sans:"Poppins",system-ui,sans-serif;
+  --radius-m:20px;--radius-l:32px;--radius-xl:48px;
+  --blur-vidro:32px;
+}
+
+/* ---------- paletas: cada classe resolve os tokens semânticos de uma vez ---------- */
+.lt-papel,.lt-papel-fundo,.lt-nuvem,.lt-tinta{color:var(--texto)}
+.lt-papel,.lt-papel-fundo{
+  --superficie:#fbf8ff;--superficie-card:#fff;--superficie-fundo:#f2ecfb;
+  --vidro:rgba(255,255,255,.72);--vidro-borda:rgba(255,255,255,.9);
+  --texto:#2b1658;--texto-suave:#5b4a86;--texto-tenue:#8878b5;
+  --marca:#7a3fe0;--accent-texto:#067486;--rotulo:var(--roxo-lotus);
+  --borda:rgba(43,22,88,.1);--borda-forte:rgba(43,22,88,.22);
+  --sombra-s:0 4px 16px rgba(43,22,88,.08);--sombra-m:0 16px 40px rgba(43,22,88,.12);--sombra-l:0 40px 80px rgba(43,22,88,.16);
+  background:var(--superficie)}
+.lt-papel-fundo{background:var(--superficie-fundo)}
+.lt-nuvem{
+  --superficie:#c9b5f7;--superficie-card:#fff;--superficie-fundo:#b9a2f0;
+  --vidro:rgba(255,255,255,.3);--vidro-borda:rgba(255,255,255,.55);
+  /* sobre o degradê claro o roxo dá só 3,2:1: rótulo e texto pequeno vão de tinta */
+  --texto:#2b1658;--texto-suave:#473672;--texto-tenue:#64519c;
+  --marca:#7a3fe0;--accent-texto:#0b5a6b;--rotulo:var(--texto-suave);
+  --borda:rgba(43,22,88,.14);--borda-forte:rgba(43,22,88,.3);
+  --sombra-s:0 4px 16px rgba(50,15,110,.12);--sombra-m:0 16px 40px rgba(50,15,110,.22);--sombra-l:0 40px 80px rgba(50,15,110,.32);
+  background:
+    radial-gradient(60% 70% at 12% 20%,var(--nuvem-rosa) 0%,transparent 60%),
+    radial-gradient(55% 65% at 88% 15%,var(--nuvem-azul) 0%,transparent 60%),
+    radial-gradient(60% 70% at 80% 90%,var(--nuvem-orquidea) 0%,transparent 60%),
+    radial-gradient(50% 60% at 20% 95%,var(--nuvem-ceu) 0%,transparent 60%),
+    var(--superficie)}
+.lt-tinta{
+  --superficie:#130826;--superficie-card:#1e1138;--superficie-fundo:#0b0417;
+  --vidro:rgba(255,255,255,.07);--vidro-borda:rgba(255,255,255,.16);
+  --texto:#fbf8ff;--texto-suave:#b3a4de;--texto-tenue:#7a6cab;
+  /* no escuro, o ciano é o texto de destaque (9,6:1) */
+  --marca:#a65bf2;--accent-texto:#3fe0f5;--rotulo:var(--ciano);
+  --borda:rgba(255,255,255,.1);--borda-forte:rgba(255,255,255,.24);
+  --sombra-s:0 4px 16px rgba(0,0,0,.4);--sombra-m:0 16px 40px rgba(0,0,0,.55);--sombra-l:0 40px 80px rgba(0,0,0,.65);
+  background:radial-gradient(70% 50% at 50% 0%,var(--tinta-brilho) 0%,transparent 70%),var(--superficie)}
+
+/* ---------- tipografia: Poppins 600 nos títulos (site-titulo); Clash só a partir de 64 px ---------- */
+.v2 .display{font-weight:600;letter-spacing:-.04em;line-height:1.02}
+.v2 h3{font-weight:600}
+.v2 .btn{font-weight:600}
+.v2 .price{font-weight:600;font-feature-settings:"tnum"}
+.v2 section .eyebrow{color:var(--rotulo,var(--violet))}
+/* títulos-chave (portfólio, impressos): no computador sobem para 72 px e viram Clash, quebrando a fila de títulos iguais */
+@media (min-width:1240px){.v2 .titulo-forte{font-family:var(--font-display);font-size:72px;line-height:.98;word-spacing:.08em}}
+/* o título da abertura passa de 64 px a partir de 920 px de largura: só aí ele vira Clash */
+@media (min-width:920px){
+  .v2 .hero h1{font-family:var(--font-display);font-weight:600;letter-spacing:-.04em;word-spacing:.08em;line-height:.96}
+}
+
+/* foco visível em cada paleta: tinta sobre a nuvem, roxo no papel, ciano no escuro */
+.v2 .lt-nuvem a:focus-visible,.v2 .lt-nuvem button:focus-visible,.v2 .lt-nuvem summary:focus-visible{outline-color:var(--tinta)}
+.v2 .lt-papel a:focus-visible,.v2 .lt-papel-fundo a:focus-visible{outline-color:var(--roxo-lotus)}
+.v2 .lt-tinta a:focus-visible,.v2 .lt-tinta button:focus-visible{outline-color:var(--ciano)}
+
+/* ---------- ritmo vertical ---------- */
+/* no computador as seções respiram mais (112 px) e o título se afasta do conteúdo (48 px); abertura e fechamento têm medida própria */
+@media (min-width:1024px){
+  .v2 main > section:not(.hero):not(.cta){padding:112px 0}
+  .v2 main .sec-head{margin-bottom:48px}
+}
+
+/* ---------- peças do sistema em escala de site ---------- */
+/* etiqueta: pílula com ponto à esquerda */
+.v2 .tag{display:inline-flex;align-items:center;gap:6px;min-height:28px;margin:0;padding:0 12px;border:0;border-radius:999px;font-size:13px;font-weight:600;line-height:1.1;white-space:nowrap}
+.v2 .tag::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
+.v2 .tag-suave{background:var(--superficie-fundo);color:var(--marca)}
+.v2 .tag-linha{box-shadow:inset 0 0 0 1.5px var(--borda-forte);color:var(--texto-suave)}
+.v2 .tag-ciano{background:rgba(63,224,245,.1);box-shadow:inset 0 0 0 1px rgba(63,224,245,.45);color:var(--ciano)}
+/* botão de apoio no escuro: a nuvem faz o papel de cor secundária. No escuro a sombra é neutra:
+   brilho colorido em volta de botão é cara de interface genérica (regra dark-glow do impeccable) */
+.v2 .btn-nuvem{background:var(--nuvem-fill);color:var(--tinta);box-shadow:0 12px 24px -12px rgba(0,0,0,.55)}
+/* painel de vidro: desfoque atrás e o fio de luz na borda de cima, sem ele é só um retângulo claro */
+.v2 .vidro{position:relative;border-radius:var(--radius-xl);background:var(--vidro);border:1.5px solid var(--vidro-borda);box-shadow:var(--sombra-m);
+  -webkit-backdrop-filter:blur(var(--blur-vidro));backdrop-filter:blur(var(--blur-vidro))}
+.v2 .vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 42%)}
+.v2 .lt-tinta .vidro::before{background:linear-gradient(160deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 42%)}
+.v2 .vidro > *{position:relative}
+/* objeto de vidro: grande, pode sangrar pela borda; no claro deixa sombra roxa, no escuro deixa luz */
+.v2 .objeto{position:absolute;display:block;max-width:none;height:auto;pointer-events:none;user-select:none}
+.v2 .lt-papel .objeto,.v2 .lt-papel-fundo .objeto{filter:drop-shadow(0 28px 30px rgba(43,22,88,.2))}
+.v2 .lt-tinta .objeto{filter:drop-shadow(0 0 46px rgba(166,91,242,.42))}
+
+/* ---------- abertura (Nuvem) ---------- */
+
+/* ---------- serviços e valores (Papel) ---------- */
+.v2 .services{border-top-color:var(--tinta)}
+/* a lótus de vidro sangra pela borda da tela no tablet; a seção corta na horizontal para não abrir rolagem lateral */
+.v2 #servicos{overflow-x:clip}
+.v2 .svc .svc-name{font-weight:600}
+/* "artes à vontade": card Tinta com a lótus de vidro, parada (pedido do dono em 20/11/2026) */
+.v2 .service.featured{overflow:visible;border:1px solid var(--borda);border-radius:var(--radius-l);
+  background:radial-gradient(70% 90% at 92% 10%,var(--tinta-brilho) 0%,transparent 70%),var(--superficie);
+  box-shadow:0 34px 60px -30px rgba(19,8,38,.75)}
+.v2 .service.featured h3{font-weight:600}
+.v2 .service.featured p,.v2 .service.featured .price small{color:var(--texto-suave)}
+.v2 .service.featured .price{color:var(--texto)}
+.v2 .service.featured > :not(.objeto){position:relative;z-index:1}
+/* computador e tablet: o card lê de cima para baixo (nome, texto, preço e botão lado a lado) e a lótus de vidro
+   ocupa a direita, pousada na própria cáustica: luz roxa com fio de ciano, a luz que atravessou o vidro */
+@media (min-width:761px){
+  .v2 .service.featured{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"tag tag" "name name" "desc desc" "price cta";
+    align-items:end;column-gap:40px;padding:52px clamp(300px,38vw,500px) 52px 56px;
+    background:radial-gradient(30% 34% at 79% 86%,rgba(166,91,242,.5) 0%,rgba(63,224,245,.13) 48%,transparent 76%),
+      radial-gradient(70% 90% at 92% 10%,var(--tinta-brilho) 0%,transparent 70%),var(--superficie)}
+  .v2 .service.featured p{margin:16px 0 34px;max-width:44ch}
+  .v2 .service.featured .price{align-items:flex-start;text-align:left}
+  .v2 .service.featured .btn{justify-self:start;align-self:end;margin-bottom:8px}
+  .v2 .service.featured .objeto{top:auto;bottom:clamp(28px,4vw,52px);right:clamp(8px,2.4vw,40px);width:clamp(280px,33vw,450px);margin-top:0}
+}
+@media (max-width:760px){
+  /* no celular a lótus sobe para fora do card: a margem de cima abre espaço para ele não encostar na linha de serviço anterior */
+  .v2 .service.featured{margin-top:56px;padding-top:40px}
+  .v2 .service.featured .tag{margin-bottom:30px}
+  .v2 .service.featured .objeto{top:-22px;right:-6px;width:150px;margin-top:0;filter:drop-shadow(0 6px 18px rgba(166,91,242,.38))}
+}
+
+/* ---------- portfólio (Tinta): o caso de identidade e as artes para redes ---------- */
+/* trabalhos no raio médio da escala (20 / 32 / 48) */
+.v2 .work a{border-radius:var(--radius-m)}
+.v2 .lt-tinta .work a{background:var(--superficie-card);box-shadow:0 22px 44px -20px rgba(0,0,0,.7)}
+.v2 .lt-tinta .work figcaption{color:var(--texto-suave)}
+.v2 .work.insta a{background:var(--nuvem-fill);color:var(--tinta)}
+.v2 .work.insta span:last-child{color:var(--tinta)}
+.case{margin:0 0 64px;padding:32px}
+.case-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:28px}
+.case-copy{max-width:560px}
+.case-title{margin:14px 0 0;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1.05}
+.case-text{margin:10px 0 0;color:var(--texto-suave)}
+.case-note{margin:6px 0 0;font-size:13px;color:var(--texto-suave)}
+.case-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.works-title{margin:0 0 20px;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.02em}
+@media (max-width:760px){
+  .case{margin-bottom:48px;padding:24px 0 20px;border-radius:var(--radius-l)}
+  .case-head{padding:0 20px;margin-bottom:20px}
+  /* no celular a fila desliza para o lado; o próximo mockup aparece pela metade, convidando a arrastar */
+  .case-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64%;gap:12px;overflow-x:auto;padding:0 20px 6px;
+    scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .case-row::-webkit-scrollbar{display:none}
+  .case-row .work{scroll-snap-align:start}
+}
+
+/* ---------- impressos (Papel), com a etiqueta de vidro ---------- */
+.v2 .prints{overflow:hidden}
+.v2 .print-copy li{background:var(--superficie-card);border:1px solid var(--borda);color:var(--texto);box-shadow:var(--sombra-s)}
+.v2 .print-copy li b{font-weight:600;color:var(--roxo-lotus)}
+.kit-wrap{position:relative;isolation:isolate}
+.v2 .kit-wrap .objeto{z-index:-1;top:-74px;right:-92px;width:clamp(230px,24vw,300px)}
+@media (max-width:900px){
+  .v2 .kit-wrap{margin-top:96px}
+  .v2 .kit-wrap .kit-card{margin-top:0}
+  .v2 .kit-wrap .objeto{top:-96px;right:-36px;width:180px}
+}
+
+/* card "lembrete" no modelo do Card v2: claro, rótulo em --accent-texto, faixa de ação embaixo.
+   No card branco o rótulo dá 5,4:1 no Papel (ciano-profundo #067486) e 7,8:1 na Nuvem (ciano-brasa #0B5A6B). */
+.v2 .lembrete{background:#fff;border-radius:var(--radius-l);box-shadow:0 34px 64px -28px rgba(43,22,88,.4)}
+.v2 .lembrete .badge{background:var(--roxo-lotus)}
+.v2 .lembrete .eyebrow{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--accent-texto)}
+.v2 .lembrete .go{border-radius:0 0 var(--radius-l) var(--radius-l);font-weight:600}
+.v2 .lembrete h3{font-weight:600}
+
+/* ---------- como funciona (Nuvem) e dúvidas ---------- */
+/* Trilha de etapas (componente Etapas do sistema), sem cards: os números com a lótus boné ficam ligados por um
+   pontilhado tênue, e o trecho andado vira linha cheia na cor da nuvem (Roxo Lotus no claro). Na entrada, o motion.js
+   põe .trilha-viva na lista e .aberto em cada passo quando a flor dele abre: a linha anda de um boné ao seguinte.
+   Sem script ou com "reduzir movimento", a trilha já aparece inteira (estado final). */
+.v2 .steps{--trilha:var(--marca);--trilha-tenue:var(--texto-tenue)}
+.v2 .steps-sec .step{position:relative;background:none;border:0;border-radius:0;box-shadow:none}
+/* sem o card branco, o texto do passo usa o tom suave da paleta da seção (na Nuvem, #473672: 5,6:1) */
+.v2 .steps-sec .step p{color:var(--texto-suave)}
+.v2 .steps .step:not(:last-child) .n::after,.v2 .steps .step:not(:last-child)::after{transition:background-size .3s cubic-bezier(.2,.7,.3,1)}
+/* número de lista no componente Numero: Clash 500, algarismos de mesma largura (01 e 04 ocupam o mesmo espaço) */
+.v2 .step .n{font-family:var(--font-display);font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+/* a lótus boné: o centro da flor fica em 55,1% da caixa do ícone, então a caixa anda 5,1% para a flor cair no eixo do número */
+
+/* celular e tablet: os passos empilham e a trilha desce pela coluna dos números */
+@media (max-width:900px){
+  .v2 .steps{gap:22px}
+  .v2 .steps-sec .step{align-items:start;padding:0}
+  .v2 .step h3{margin-top:16px}
+  .v2 .steps .step:not(:last-child)::after{content:"";position:absolute;left:19px;top:60px;bottom:-18px;width:6px;
+    background:linear-gradient(var(--trilha),var(--trilha)) 50% 0/2px calc(var(--anda,1) * 100%) no-repeat,
+      radial-gradient(circle,var(--trilha-tenue) 1.2px,transparent 1.7px) 50% 0/6px 8px repeat-y}
+  .v2 .steps.trilha-viva .step:not(.aberto)::after{--anda:0}
+}
+.v2 .faq details{border-radius:var(--radius-m);border-color:var(--borda)}
+/* passos: mais ar dentro do card e o número com presença de numeral (no celular a linha continua compacta) */
+@media (min-width:901px){
+  .v2 .steps{--vao:clamp(24px,3vw,48px);grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--vao);container-type:inline-size}
+  .v2 .steps-sec .step{padding:0}
+  .v2 .step .n{font-size:58px;margin-top:30px}
+  /* o segmento sai 16 px depois do número e para 16 px antes do número seguinte (largura da coluna + vão - número - 32) */
+  .v2 .steps .step:not(:last-child) .n::after{content:"";position:absolute;left:calc(100% + 16px);top:50%;height:6px;translate:0 -50%;
+    width:calc((100cqw - 3 * var(--vao)) / 4 + var(--vao) - 100% - 32px);
+    background:linear-gradient(var(--trilha),var(--trilha)) 0 50%/calc(var(--anda,1) * 100%) 2px no-repeat,
+      radial-gradient(circle,var(--trilha-tenue) 1.2px,transparent 1.7px) 0 50%/8px 6px repeat-x}
+  .v2 .steps.trilha-viva .step:not(.aberto) .n::after{--anda:0}
+  .v2 .step .n::before,.v2 .step .n-bone{width:44px}
+  .v2 .step h3{margin:14px 0 6px;font-size:19px}
+}
+/* dúvidas no computador: o título fica parado à esquerda e as perguntas correm à direita,
+   na mesma margem das outras seções (antes a coluna estreita centralizada quebrava o alinhamento da página) */
+@media (min-width:1024px){
+  .v2 .wrap.faq{max-width:1120px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(48px,6vw,96px);align-items:start}
+  .v2 .faq .sec-head{grid-column:1;grid-row:1 / span 5;position:sticky;top:132px;margin:0}
+  .v2 .faq details{grid-column:2;margin-bottom:12px}
+}
+.v2 .faq summary{font-weight:600}
+
+/* ---------- fechamento (Nuvem): palavra eco em Clash atrás do card ---------- */
+.v2 .echo{font-family:var(--font-display);font-weight:600;letter-spacing:-.04em;word-spacing:.08em;color:#fff}
+/* esmaecida, como pede o manual: a palavra eco fica atrás do card, nunca compete com ele */
+.v2 .echo span:nth-child(1),.v2 .echo span:nth-child(3){opacity:.36}
+.v2 .echo span:nth-child(2){opacity:.18}
+
+/* ---------- rodapé (Tinta): a página fecha com a mesma assinatura da abertura ----------
+   Logo, frase de apoio e título na ordem da abertura ("você imagina, nós criamos."), a navegação e o contato oficial;
+   embaixo, o fio, a assinatura e "voltar ao topo" com a seta do sistema. Fundo Tinta com o clarão no topo. */
+.v2 .rodape{padding:clamp(64px,8vw,104px) 0 26px;font-size:15px;color:var(--texto-suave);
+  background:radial-gradient(55% 80% at 12% 0%,var(--tinta-brilho) 0%,transparent 70%),radial-gradient(40% 60% at 100% 100%,rgba(122,63,224,.16) 0%,transparent 70%),var(--superficie)}
+.v2 .rodape .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1fr);gap:40px clamp(32px,5vw,72px);align-items:start}
+.v2 .rodape-lotus{display:block;width:76px;margin-bottom:18px;translate:-17.35% 0;color:var(--lilas)}
+.v2 .rodape-frase{margin:0;color:var(--texto)}
+.v2 .rodape-frase span{display:block;margin-bottom:6px;font-weight:300;font-size:clamp(19px,2vw,24px);color:var(--texto-suave)}
+.v2 .rodape-frase strong{display:block;font-weight:600;font-size:clamp(40px,4.6vw,66px);letter-spacing:-.04em;line-height:.98;white-space:nowrap}
+/* Clash só com 64 px ou mais (a 1392 px de largura o título passa disso) */
+@media (min-width:1392px){.v2 .rodape-frase strong{font-family:var(--font-display);word-spacing:.08em}}
+.v2 .rodape ul{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+/* as duas colunas começam na altura da frase de apoio, logo abaixo da flor */
+.v2 .rodape nav.rodape-links,.v2 .rodape ul.rodape-contato{display:grid;padding-top:60px}
+.v2 .rodape a{min-height:40px;color:var(--texto);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1.5px;transition:color .2s ease,text-decoration-color .2s ease}
+.v2 .rodape a:hover{color:var(--ciano);text-decoration-color:currentColor}
+.v2 .rodape-contato li:not(:has(a)){display:flex;align-items:center;min-height:40px}
+.v2 .rodape-base{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(16px,3vw,40px);padding-top:20px;border-top:1px solid var(--borda)}
+.v2 .rodape-assinatura{display:inline-flex;align-items:center;gap:12px;font-size:14px}
+/* 126 px de caixa = cerca de 120 px de desenho, o mínimo do manual para a palavra no digital */
+.v2 .rodape .wordmark{flex:none;width:126px;color:var(--lilas)} /* flex:none: no celular estreito o texto quebra, a logo não encolhe */
+/* logo do topo no mínimo do manual: 120 px de desenho no digital (a máscara ocupa 95,8% da caixa, então 126 px de caixa).
+   Vale também no celular estreito, onde o topo só tem a logo (a regra antiga de 92 px abaixo de 361 px ficava abaixo do mínimo). */
+.v2 header .wordmark{width:126px}
+@media (max-width:360px){.v2 header .wordmark{width:126px!important}}
+.v2 .rodape a.rodape-topo{gap:12px;font-size:14px;font-weight:600;text-decoration:none}
+.v2 .rodape-topo .seta{margin:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--borda-forte)}
+@media (hover:hover) and (pointer:fine){.v2 .rodape-topo:hover > .seta svg{translate:0 -3px}}
+@media (max-width:760px){
+  .v2 .rodape .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px}
+  .v2 .rodape-marca{grid-column:1 / -1}
+  .v2 .rodape nav.rodape-links,.v2 .rodape ul.rodape-contato{grid-column:1 / -1;padding-top:0}
+  .v2 .rodape-links ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px}
+  .v2 .rodape-lotus{width:60px;margin-bottom:14px}
+}
+
+/* ---------- janela de pedido: mesma estrutura, peso da v2 ---------- */
+.v2 .pedido-price,.v2 .pedido-q legend,.v2 .pedido-field,.v2 .pedido-menu button{font-weight:600}
+
+/* ---------- catálogo /impressos ---------- */
+.v2 .hero.lt-papel-fundo{position:relative;overflow:hidden}
+.v2 .hero.lt-papel-fundo .wrap{position:relative;z-index:1}
+.v2 .hero .seals li{background:var(--superficie-card);border:1px solid var(--borda);color:var(--texto)}
+.v2 .hero .objeto{z-index:0;right:max(-60px,calc(50% - 620px));top:50%;width:clamp(220px,30vw,400px);transform:translateY(-50%) rotate(-8deg)}
+/* o título quebra em duas linhas e o texto para antes da etiqueta: nenhum objeto atrás de texto */
+.v2 .hero.lt-papel-fundo h1{max-width:11ch}
+@media (max-width:900px){.v2 .hero.lt-papel-fundo p{max-width:calc(100% - 180px)}}
+@media (max-width:600px){
+  .v2 .hero.lt-papel-fundo h1,.v2 .hero.lt-papel-fundo p{max-width:calc(100% - 96px)}
+  .v2 .hero .objeto{top:14px;right:-44px;width:150px;transform:rotate(-8deg)}
+}
+.v2 .product{border:0;border-radius:var(--radius-l);box-shadow:var(--sombra-m)}
+.v2 .product:hover{box-shadow:var(--sombra-l)}
+.v2 .product .pic{background:var(--superficie-fundo)}
+.v2 .product .tags{display:flex;flex-wrap:wrap;gap:6px}
+.v2 .product > .body > .price{padding-top:12px;border-top:1px solid var(--borda)}
+.v2 .badge{font-weight:600}
+@media (max-width:600px){
+  .v2 .product{border-radius:var(--radius-m)}
+  .v2 .product .tag{min-height:24px;padding:0 8px;font-size:11px;gap:5px}
+  .v2 .product .tag::before{width:5px;height:5px}
+  .v2 .product > .body > .price{padding-top:8px}
+}
+
+/* ============================================================
+   MOVIMENTO · a flor da logo é o gesto da página
+   Tese: a logo de verdade abre. Na abertura ela é o momento autoral; depois o mesmo gesto aparece pequeno, só onde
+   já existe logo: no boné de cada passo, no selo do card de orçamento e dentro do botão de pedido, no toque.
+   As peças são as do ícone oficial (motion.css), nenhuma forma inventada. O resto do movimento mostra trabalho real:
+   o leque de artes na abertura e a marca Aurora se espalhando pelos materiais ao rolar.
+   O estado padrão é o final: sem suporte, sem script ou com "reduzir movimento", tudo aparece pronto.
+   ============================================================ */
+/* a abertura tem a própria animação (index.html, "o palco do ateliê"): o lápis rabisca e a flor da logo abre na palavra */
+
+/* caso Aurora: no computador o trilho segura o bloco e a rolagem espalha a marca pelos materiais, um a um;
+   no celular a fila arrastável ganha a barra de progresso da marca (o único lugar onde o manual pede barra: carrossel) */
+.case-progresso{display:none}
+@media (max-width:760px){
+  .case-progresso{display:block;height:3px;margin:16px 20px 0;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+  .case-progresso i{display:block;height:100%;border-radius:inherit;background:var(--nuvem-fill);transform-origin:0 50%;scale:var(--p,.34) 1}
+}
+@supports (animation-timeline:view()){
+  @media (min-width:1024px) and (min-height:720px) and (prefers-reduced-motion:no-preference){
+    /* os materiais entram 80 px à direita; perto de 1024 px o último passava da borda e a página rolava para o lado.
+       O corte na largura da seção não esconde nada na tela e não atrapalha o sticky (clip não cria rolagem). */
+    #portfolio{overflow-x:clip}
+    .case-trilho{view-timeline-name:--caso}
+    /* espaço de rolagem dentro do conteúdo: o sticky só anda dentro da caixa de conteúdo do pai, não no padding */
+    .case-trilho::after{content:"";display:block;height:110vh}
+    .case-trilho .case{position:sticky;top:104px}
+    .case-row .work:not(:first-child){animation:casoEntra linear both;animation-timeline:--caso}
+    .case-row .work:nth-child(2){animation-range:contain 2% contain 22%}
+    .case-row .work:nth-child(3){animation-range:contain 20% contain 40%}
+    .case-row .work:nth-child(4){animation-range:contain 38% contain 58%}
+    .case-row .work:nth-child(5){animation-range:contain 56% contain 76%}
+    @keyframes casoEntra{from{opacity:0;translate:80px 0;scale:.94}}
+  }
+}
+
+/* ========== refinamento premium (23/11/2026) ==========
+   Referências: Apple (eixo central, silêncio), Plaid e Semantical (topo em cápsula de vidro),
+   Captions e Origin (vidro fosco sobre a nuvem), App&Flow e Frontend Supply (preços num só painel).
+   O vidro é o mesmo bloco aprovado nos posts: fosco, estático, borda clara fina, sombra difusa. */
+.v2{
+  --vidro-claro:rgba(255,255,255,.6);
+  --vidro-borda:rgba(43,22,88,.07);
+  --vidro-luz:rgba(255,255,255,.95);
+  --vidro-sombra:0 0 0 1px var(--vidro-borda),inset 0 1.5px 0 var(--vidro-luz),0 40px 80px -48px rgba(43,22,88,.28);
+}
+.vidro-fosco,.v2 .svc-painel,.v2 .faq-painel{background:var(--vidro-claro);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);box-shadow:var(--vidro-sombra)}
+
+/* topo: cápsula de vidro que flutua ao rolar (computador) */
+@media (min-width:821px){
+  header.topo-palco.is-scrolled{background-color:transparent!important;border-bottom-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+  header.topo-palco .wrap{transition:max-width .45s var(--ease),margin .45s var(--ease),padding .45s var(--ease),min-height .45s var(--ease),background-color .3s ease,box-shadow .3s ease}
+  header.topo-palco.is-scrolled .wrap{max-width:1000px;margin-top:12px;min-height:60px;padding-inline:22px 10px;border-radius:30px;
+    background:rgba(251,248,255,.66);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:var(--vidro-sombra)}
+}
+/* celular: quando o topo aparece, ele vem como cápsula */
+@media (max-width:820px){
+  header.topo-palco.mostra-marca{background-color:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  header.topo-palco.mostra-marca .wrap{margin:8px 12px 0;min-height:54px;border-radius:24px;
+    background:rgba(251,248,255,.84);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:var(--vidro-sombra)}
+}
+
+/* serviços: as quatro linhas num só painel de vidro, com uma aura de nuvem atrás para o vidro ter o que desfocar */
+.v2 .services{border-top:0;position:relative}
+.v2 .services::before{content:"";position:absolute;z-index:0;inset:-40px -6% auto auto;width:min(620px,70%);height:420px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(232,170,246,.55),rgba(198,178,247,.35) 55%,transparent),radial-gradient(closest-side at 30% 70%,rgba(160,192,255,.45),transparent);filter:blur(30px);pointer-events:none}
+.v2 .svc-painel{position:relative;z-index:1;margin-top:8px;padding:4px 34px;border-radius:40px}
+.v2 .svc-painel .svc:last-child{border-bottom:0}
+.v2 .service.featured{position:relative;z-index:1}
+@media (max-width:820px){.v2 .svc-painel{padding:2px 20px;border-radius:28px}.v2 .services::before{inset:-20px -20% auto auto;height:320px}}
+
+/* dúvidas: um painel só, com divisórias finas (como a página de ajuda da Apple) */
+.v2 .faq-painel{border-radius:36px;padding:6px 8px}
+.v2 .faq-painel details{background:transparent;border:0;border-radius:0;margin:0;border-bottom:1px solid var(--line)}
+.v2 .faq-painel details:last-child{border-bottom:0}
+
+/* pedido de orçamento: o card vira vidro fosco sobre a nuvem */
+.v2 #orcamento .lembrete.note{background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.6),inset 0 1.5px 0 rgba(255,255,255,.85),0 40px 80px -40px rgba(43,22,88,.45)}
+
+/* curvatura contínua (squircle) onde o navegador aceita; nos outros, o canto arredondado de sempre */
+@supports (corner-shape:squircle){
+  .v2 .svc-painel,.v2 .faq-painel,.v2 .service.featured,.v2 .lembrete,.v2 .lembrete .go,.v2 .product,.v2 .btn,header.topo-palco .wrap{corner-shape:squircle}
+  .v2 .svc-painel{border-radius:56px}
+  .v2 .faq-painel{border-radius:52px}
+  .v2 .service.featured{border-radius:52px}
+  .v2 .lembrete{border-radius:48px}
+  .v2 #orcamento .lembrete .go,.v2 .kit-card .go{border-radius:0 0 48px 48px}
+  header.topo-palco.is-scrolled .wrap{border-radius:40px}
+}
+
+/* ========== revitalização (23/11/2026, 2ª rodada) ==========
+   Hero: a palavra LOTUS ganha o reflexo na água escura (a lótus pousada na linha d'água),
+   como o produto refletido das páginas da Apple; o botão secundário vira vidro fosco escuro.
+   Catálogo: as categorias viram uma barra segmentada de vidro, fixa ao rolar. */
+/* reflexo: cópia da palavra (feita pelo script no fim do index.html) virada para baixo dentro do chão escuro */
+.palco-reflexo{position:absolute;z-index:0;pointer-events:none;transform:scaleY(-1);transform-origin:center;opacity:.2;color:var(--violet);fill:currentColor;fill-rule:evenodd;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.5) 13%,transparent 30%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.5) 13%,transparent 30%)}
+.palco-chao>.wrap{position:relative;z-index:1}
+@media (prefers-reduced-transparency:reduce){.palco-reflexo{display:none}}
+.palco-btn-2{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 0 0 1px rgba(251,248,255,.28),inset 0 1px 0 rgba(255,255,255,.16)}
+.palco-btn-2:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(251,248,255,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* catálogo: categorias numa barra segmentada de vidro (o kit escolar não muda) */
+.v2 .chips{position:sticky;top:84px;z-index:10;width:fit-content;max-width:100%;gap:4px;padding:5px;margin:0 auto 40px;border-radius:999px;
+  background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:var(--vidro-sombra)}
+.v2 .chips a{min-height:42px;padding:0 18px;border:0;background:transparent;font-weight:600;color:var(--tinta,#2B1658)}
+.v2 .chips a:hover{background:rgba(122,63,224,.08);color:var(--violet)}
+.v2 .chips a.is-active{background:var(--violet);color:#fff;box-shadow:0 8px 18px -10px rgba(122,63,224,.8)}
+@media (max-width:820px){
+  /* fica 8 px abaixo da cápsula do topo (8 + 60) e com as mesmas bordas dela (12 px da tela), sem o limite de largura do computador */
+  .v2 .chips{top:76px;width:auto;max-width:none;margin:0 -8px 20px;padding:4px;border-radius:999px;background:rgba(255,255,255,.72);scroll-padding-inline:4px}
+  .v2 .chips a{padding:0 14px}
+}
+@supports (corner-shape:squircle){.v2 .chips,.v2 .chips a{corner-shape:squircle}}
+/* topo do catálogo: sempre uma cápsula de vidro fosco, igual à barra de categorias (sem a faixa branca atrás) */
+.v2 header:not(.topo-palco),.v2 header:not(.topo-palco).is-scrolled{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding-top:12px}
+.v2 header:not(.topo-palco) .wrap{max-width:1000px;min-height:60px;padding:8px 8px 8px 22px;border-radius:30px;
+  background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:var(--vidro-sombra)}
+@media (max-width:820px){
+  .v2 header:not(.topo-palco),.v2 header:not(.topo-palco).is-scrolled{padding-top:8px}
+  .v2 header:not(.topo-palco) .wrap{margin-inline:12px;min-height:54px;padding-inline:16px;border-radius:24px;background:rgba(255,255,255,.84)}
+}
+@supports (corner-shape:squircle){.v2 header .wrap{corner-shape:squircle}.v2 header:not(.topo-palco) .wrap,header.topo-palco.is-scrolled .wrap{border-radius:40px}}
+
+/* ========== animações da marca (23/11/2026) ==========
+   Tudo acontece uma vez ou acompanha a rolagem; nada fica em loop. "Reduzir movimento" mostra o estado final. */
+
+/* luz no vidro: uma faixa clara atravessa o painel uma vez (visionOS), presa ao contorno do próprio painel */
+.vidro-luz{position:relative;isolation:isolate}
+.vidro-luz::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.35) 47%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.35) 53%,transparent 62%) no-repeat;
+  background-size:260% 100%;background-position:130% 0}
+@supports (corner-shape:squircle){.vidro-luz::after{corner-shape:squircle}}
+.vidro-luz.luz-passa::after{animation:luzVidro 1.6s cubic-bezier(.45,0,.2,1) both}
+@keyframes luzVidro{0%{opacity:0;background-position:130% 0}12%{opacity:1}85%{opacity:1}100%{opacity:0;background-position:-30% 0}}
+.v2 .svc-painel.vidro-luz::after{mix-blend-mode:normal;opacity:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%) no-repeat;background-size:260% 100%;background-position:130% 0}
+
+@media (prefers-reduced-motion:no-preference){
+  /* a esfera afunda no chão escuro conforme a página rola (continua a cena da abertura) */
+  @supports (animation-timeline:scroll()){
+    .palco-esfera{animation:esferaAfunda linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+    @keyframes esferaAfunda{to{transform:translateY(34%) scale(.96)}}
+  }
+  /* o eco "imagina": a do meio vai no sentido contrário e as três ganham profundidade atrás do vidro */
+  @supports (animation-timeline:view()){
+    .v2 .echo span:nth-child(2){--y:-.18em}
+    .v2 .echo span{animation-name:spread,ecoFoco;animation-timeline:--stage,--stage;animation-range:entry 15% cover 55%,entry 0% cover 50%;animation-fill-mode:both}
+    @keyframes ecoFoco{from{filter:blur(6px)}}
+  }
+}
+
+/* catálogo: a cápsula roxa desliza entre as categorias */
+.v2 .chips.tem-pilula{position:sticky}
+.v2 .chips .chips-pilula{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--violet);box-shadow:0 8px 18px -10px rgba(122,63,224,.8);
+  transition:transform .5s var(--ease),width .5s var(--ease),opacity .2s ease;pointer-events:none}
+@supports (corner-shape:squircle){.v2 .chips .chips-pilula{corner-shape:squircle}}
+.v2 .chips.tem-pilula a{position:relative;z-index:1;transition:color .35s ease}
+.v2 .chips.tem-pilula a.is-active{background:transparent;box-shadow:none;color:#fff}
+@media (prefers-reduced-motion:reduce){.v2 .chips .chips-pilula{transition:none}}
+
+/* passagem entre a página inicial e o catálogo: o topo fica, o conteúdo troca com um desfoque curto */
+@view-transition{navigation:auto}
+/* o nome fica na cápsula (.wrap), não no header: um nome de transição no header o torna raiz do desfoque e o vidro da cápsula deixaria de desfocar o que passa atrás */
+.v2 header>.wrap{view-transition-name:topo}
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:vtSai .32s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:vtEntra .42s cubic-bezier(0,0,.2,1) both}
+  @keyframes vtSai{to{opacity:0;filter:blur(8px);transform:scale(.985)}}
+  @keyframes vtEntra{from{opacity:0;filter:blur(8px);transform:scale(1.01)}}
+}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* a cápsula flutua sobre o lilás do topo, sem a faixa clara atrás: o topo do catálogo sobe por baixo dela */
+.v2 header:not(.topo-palco){margin-bottom:-72px}
+.v2 header:not(.topo-palco)+main>section:first-child{border-top:72px solid transparent}
+@media (max-width:820px){.v2 header:not(.topo-palco){margin-bottom:-62px}.v2 header:not(.topo-palco)+main>section:first-child{border-top-width:62px}}
+
+/* ---------- celular: o mais perto possível do computador ----------
+   As etiquetas ficam lado a lado como no computador (letra e respiro menores), os serviços quebram no máximo em duas
+   linhas, a linha do preço da abertura cabe inteira e a base do rodapé fica numa linha só, com a seta à direita.
+   O título continua em Poppins no celular: o Clash só entra a partir de 64 px (System Design). */
+@media (max-width:820px){
+  .v2 .garantias{gap:6px}
+  .v2 .garantias .tag{font-size:12px;padding-inline:10px}
+  .v2 .print-copy ul{gap:6px}
+  .v2 .print-copy li{font-size:12px;padding:6px 10px}
+  .v2 .svc .svc-name{font-size:19px}
+  .v2 .svc .price.ask{font-size:15px}
+  .v2 .palco-preco{font-size:14.5px}
+  .v2 .rodape-base{gap:12px;flex-wrap:nowrap}
+  .v2 .rodape-assinatura{font-size:12px;gap:8px}
+  .v2 .rodape .rodape-assinatura .wordmark{width:84px}
+  /* no celular a volta ao topo vira só a seta, à direita como no computador; o texto continua sendo o nome do link */
+  .v2 .rodape a.rodape-topo{gap:0;font-size:0;min-width:44px;min-height:44px;justify-content:center}
+}
+/* telas estreitas (Android de 360 px): um passo menor para nada quebrar em três linhas */
+@media (max-width:380px){
+  .v2 .garantias .tag,.v2 .print-copy li{font-size:12px;padding-inline:8px}
+  .v2 .svc .svc-name{font-size:17px}
+  .v2 .svc .price.ask{font-size:13.5px}
+  .v2 .palco-preco{font-size:13.5px}
+}
